@@ -1,0 +1,14 @@
+__pycache__
+*.pyc
+.git
+.github
+.venv
+venv
+.env
+.env.*
+!.env.example
+*.md
+!README.md
+.idea
+.vscode
+docker-compose.override.yml

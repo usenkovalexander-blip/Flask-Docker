@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Docker Flask Monitor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div>
+        <p class="eyebrow">Docker Compose</p>
+        <h1>Flask Backend Monitor</h1>
+        <p class="subtitle">Фронтенд обращается к бэкенду через внутреннюю сеть compose по адресу <code>backend:8000</code>.</p>
+      </div>
+      <div class="status-card" id="health-card">
+        <span class="status-dot" id="health-dot"></span>
+        <div>
+          <p class="status-label">Статус бэкенда</p>
+          <p class="status-value" id="health-text">Проверка...</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Информация о контейнере</h2>
+          <button class="btn secondary" id="refresh-info">Обновить</button>
+        </div>
+        <div class="info-grid" id="info-grid">
+          <div class="info-item"><span>Сообщение</span><strong id="info-message">—</strong></div>
+          <div class="info-item"><span>Hostname</span><strong id="info-hostname">—</strong></div>
+          <div class="info-item"><span>Python</span><strong id="info-python">—</strong></div>
+          <div class="info-item"><span>Время UTC</span><strong id="info-time">—</strong></div>
+        </div>
+        <pre class="json-box" id="info-json">Загрузка...</pre>
+      </section>
+
+      <section class="panel">
+        <h2>Калькулятор API</h2>
+        <form class="calc-form" id="calc-form">
+          <label>
+            Операция
+            <select id="operation">
+              <option value="multiply">Умножение</option>
+              <option value="divide">Деление</option>
+            </select>
+          </label>
+          <label>
+            Число A
+            <input type="number" id="number-a" value="10" required>
+          </label>
+          <label>
+            Число B
+            <input type="number" id="number-b" value="2" required>
+          </label>
+          <button class="btn primary" type="submit">Выполнить запрос</button>
+        </form>
+        <div class="result-box">
+          <p class="result-label">Ответ бэкенда</p>
+          <pre id="calc-result">Выберите операцию и нажмите «Выполнить запрос».</pre>
+        </div>
+      </section>
+
+      <section class="panel full">
+        <h2>Журнал запросов</h2>
+        <ul class="log-list" id="log-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
