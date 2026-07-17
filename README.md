@@ -1,4 +1,4 @@
-# PRJ17.Docker
+Flask Docker App
 
 Учебный проект для тестирования Docker: Flask-бэкенд, веб-интерфейс и Docker Compose.
 
